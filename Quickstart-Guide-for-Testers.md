@@ -1,14 +1,14 @@
 To use this framework first you can create Web Page Objects class. In that class you can create all the UI Components Objects like TextBoxSD, CheckBoxSD, ComboboxSD etc. These UI components/objects can be used during testscript / strp definition writing. For example:
 
 	public interface MyAppLoginPageObjects {
-	    public static final TextBoxSD TEXTBOX_USERNAME = new TextBoxSD("Username", "xpath...");
-	    public static final TextBoxSD TEXTBOX_PASSWORD = new TextBoxSD("Password", "xpath...");
-	    public static final ButtonSD BUTTON_LOGIN = new ButtonSD("Login", "xpath...");
+	    TextBoxSD Textbox_Username = new TextBoxSD("Username", "xpath...");
+	    TextBoxSD Textbox_Password = new TextBoxSD("Password", "xpath...");
+	    ButtonSD Button_Login = new ButtonSD("Login", "xpath...");
 	}
 
 	public interface MyAppLoginSuccessPageObjects {
-	    public static final LabelSD LABEL_WELCOME_MSG = new LabelSD ("Welcome User !", "xpath...");
-	    public static final ButtonSD BUTTON_LOGOUT = new ButtonSD("Logout", "xpath...");
+	    LabelSD Label_WelcomeMsg = new LabelSD ("Welcome User !", "xpath...");
+	    ButtonSD Button_Logout = new ButtonSD("Logout", "xpath...");
 	}
 
 Now implement LoginPageValidator and LoginSuccessPageValidator for your application. Example:
@@ -24,23 +24,23 @@ Now implement LoginPageValidator and LoginSuccessPageValidator for your applicat
 			AppConfig appConfig = browser.getAppConfig();
 			UserProfile userProfile = appConfig.getUserProfile(activeUserProfileName);
 			
-			MyAppLoginPageObjects.TEXTBOX_USERNAME.getValidator(browser, null)
+			MyAppLoginPageObjects.Textbox_Username.getValidator(browser, null)
 				.typeText(userProfile.getAppLoginUserId(), 15);		
-			MyAppLoginPageObjects.TEXTBOX_PASSWORD.getValidator(browser, null)
+			MyAppLoginPageObjects.Textbox_Password.getValidator(browser, null)
 				.typeText(userProfile.getAppLoginUserPassword(), 0);
 				
-			MyAppLoginPageObjects.BUTTON_LOGIN.getValidator(browser, null).click(0);		
+			MyAppLoginPageObjects.Button_Login.getValidator(browser, null).click(0);		
 		}
 
 		@Override
 		protected void validateInfo(String activeUserProfileName) {
-			MyAppLoginPageObjects.TEXTBOX_USERNAME.getValidator(browser, null)
+			MyAppLoginPageObjects.Textbox_Username.getValidator(browser, null)
 				.validatePresent(15);
 		}
 
 		@Override
 		public boolean checkLoginPageVisible(String activeUserProfileName) {
-			return MyAppLoginPageObjects.TEXTBOX_USERNAME.getValidator(browser, null).isVisible(15);
+			return MyAppLoginPageObjects.Textbox_Username.getValidator(browser, null).isVisible(15);
 		}
 	}
 
@@ -52,18 +52,18 @@ Now implement LoginPageValidator and LoginSuccessPageValidator for your applicat
 			
 		@Override
 		protected void tryLogout(String activeUserProfileName) {
-			MyAppLoginSuccessPageObjects.BUTTON_LOGOUT.getValidator(browser, null).click(10);
+			MyAppLoginSuccessPageObjects.Button_Logout.getValidator(browser, null).click(10);
 		}
 
 		@Override
 		protected void validateInfo(String activeUserProfileName) {
-			MyAppLoginSuccessPageObjects.LABEL_WELCOME_MSG
+			MyAppLoginSuccessPageObjects.Label_WelcomeMsg
 				.getValidator(browser, null).validatePresent(15);		
 		}
 
 		@Override
 		protected boolean checkLoginSuccessPageVisible(String activeUserProfileName) {		
-			return MyAppLoginSuccessPageObjects.LABEL_WELCOME_MSG
+			return MyAppLoginSuccessPageObjects.Label_WelcomeMsg
 					.getValidator(browser, null).isVisible(15);
 		}
 	}
