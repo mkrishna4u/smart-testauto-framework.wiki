@@ -7,4 +7,6 @@ You can just check the implementation of any of the standard DOM and Image Compo
 
 In this framework,
 * Standard DOM component classes are suffixed with SD. Example TextBoxSD, TextBoxValidatorSD etc.
+  Package: org/uitnet/testing/smartfwk/ui/standard/domobj/
 * Standard Image component classes are suffixed with SI. Example ButtonSI, ButtonValidatorSI etc.
+  Package: org/uitnet/testing/smartfwk/ui/standard/imgobj/
