@@ -10,13 +10,13 @@ This framework also provides interface with the databases with a very easy way. 
 * The main purpose of this framework is to standardize the automation of software application testing.
 Provides integrated software application testing automation solution that uses Java programming language.
 Used for rapid testcases development.
-* It can be used for End to End Testing, Regression Testing, Functional Testing, Acceptance Testing, Integration Testing etc…
+* It can be used for End to End Testing, Regression Testing, Smoke Testing, Functional Testing, Acceptance Testing, Integration Testing etc…
 * Can be used to enhance software application quality.
 * Can be used to reduce manual testing effort of software application during development / maintenance phase.
 
 # Framework Features
 * Component based approach
-* DOM and Image base testing automation: It provides standard component implementation i.e. DataGrid, TextBox, ComboBox RadioButton, Hyperlink etc....
+* DOM and Image base testing automation: It provides standard component implementation i.e. DataGrid, TextBox, TextArea, ComboBox, RadioButton, Hyperlink etc....
 * Custom UI Component support: You can create your custom component. Please refer wiki page for more information.
 Parameter support in xpath: You can define component xpath by specifying parameter (i.e. ':param1'). This parameter value can be changed based on input parameter. This can be used to reduce code. By doing so same component can be used many places.
 * Multiple application support: You can configure multiple applications and can execute testcases across applications to test particular feature.
