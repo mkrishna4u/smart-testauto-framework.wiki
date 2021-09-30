@@ -1,7 +1,9 @@
 To use this framework first you can create Web Page Objects class. In that class you can create all the UI Components Objects like TextBoxSD, CheckBoxSD, ComboboxSD etc. These UI components/objects can be used during testscript / strp definition writing. For example:
 
 	public interface MyAppLoginPageObjects {
-	    TextBoxSD Textbox_Username = new TextBoxSD("Username", "xpath...");
+	    TextBoxSD Textbox_Username = new TextBoxSD("Username")
+                                   .addPlatformLocatorForNativeApp(PlatformType.windows, LocateBy.AccessibilityId, "automationId/accessibilityId")
+                                   .addPlatformLocatorForWebApp(PlatformType.android_mobile, WebBrowserType.chrome, LocateBy.xpath, "xpath...");
 	    TextBoxSD Textbox_Password = new TextBoxSD("Password", "xpath...");
 	    ButtonSD Button_Login = new ButtonSD("Login", "xpath...");
 	}
@@ -21,7 +23,7 @@ Now implement LoginPageValidator and LoginSuccessPageValidator for your applicat
 
 		@Override
 		protected void tryLogin(String activeUserProfileName) {
-			AppConfig appConfig = browser.getAppConfig();
+			AppConfig appConfig = appDriver.getAppConfig();
 			UserProfile userProfile = appConfig.getUserProfile(activeUserProfileName);
 			
 			MyAppLoginPageObjects.Textbox_Username.getValidator(browser, null)
@@ -68,20 +70,27 @@ Now implement LoginPageValidator and LoginSuccessPageValidator for your applicat
 		}
 	}
 
-Configure these two classes in AppConfig.properties file.
+Configure these two classes in AppConfig.properties file for the following properties:
+APP_LOGIN_PAGE_VALIDATOR_CLASS, APP_LOGIN_SUCCESS_PAGE_VALIDATOR_CLASS
 
 Now create the test class in TestNG
 
 	@Test
-	public class LoginTest {
-	    private DefaultUITestHelper testHelper;
+	public class LoginLogoutTest {
+	    private DefaultAppConnector appConnector;
+            private SmartAppDriver appDriver;
 
-	    public LoginTest() {
-	        testHelper = DefaultUITestHelper.getInstance();
-	    }
+	    public LoginLogoutTest () {
+	        appConnector = SmartAppConnector.connect("myAppNameAsConfiguredIn: AppConfig.properties");
+                	    }
 
 	    public void testLogin() {
-	        testHelper.checkLogoutAndLoginAgain("UserProfileName");
+	        appDriver = appConnector.setActiveUserProfileName("MyTestUserProfile: Present in test-config/apps-config/<my-app>/user-profiles/...");
+
+	    }
+
+            public void testLogout() {
+	        appConnector.logoutAndQuit();
 	    }
 	}
 
