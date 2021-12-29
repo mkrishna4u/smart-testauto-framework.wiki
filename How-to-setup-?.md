@@ -7,7 +7,7 @@ If you are using the java based testing environment, add the following maven dep
 	<dependency>
 	   <groupId>org.uitnet.testing</groupId>
 	   <artifactId>smart-testauto-framework</artifactId>
-	   <version>2.0.2</version>
+	   <version>2.0.7</version>
 	</dependency>
 
 and setup the project directory structure as per the guidelines in <https://github.com/mkrishna4u/smart-testauto-quickstart-java>.
