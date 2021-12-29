@@ -1,4 +1,4 @@
-Currently this framework integrates TestNG, Cucumber, Selenium, Sikulix, Hibernate.
+Currently this framework integrates TestNG, Cucumber, Selenium, Sikulix, Hibernate, Appium.
 It defines the generic structure for storing configuration files, cucumber feature files, sikuli resources, step definitions, test data and test reports. You can use the following link to setup your testing environment: 
 * <https://github.com/mkrishna4u/smart-testauto-quickstart-java> : This project is a quickstart project, using that you can very easily created the whole environment within 5 minutes. You have to follow the instructions there to setup your testing automation environment.
 
