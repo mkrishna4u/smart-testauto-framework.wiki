@@ -21,28 +21,33 @@ Now implement LoginPageValidator and LoginSuccessPageValidator for your applicat
 			super(null, null);
 		}
 
+                @Override
+                public void setInitParams((SmartAppDriver appDriver) {
+                    this.appDriver = appDriver;
+                }
+
 		@Override
 		protected void tryLogin(String activeUserProfileName) {
 			AppConfig appConfig = appDriver.getAppConfig();
 			UserProfile userProfile = appConfig.getUserProfile(activeUserProfileName);
 			
-			MyAppLoginPageObjects.Textbox_Username.getValidator(browser, null)
+			MyAppLoginPageObjects.Textbox_Username.getValidator(appDriver, null)
 				.typeText(userProfile.getAppLoginUserId(), 15);		
-			MyAppLoginPageObjects.Textbox_Password.getValidator(browser, null)
+			MyAppLoginPageObjects.Textbox_Password.getValidator(appDriver, null)
 				.typeText(userProfile.getAppLoginUserPassword(), 0);
 				
-			MyAppLoginPageObjects.Button_Login.getValidator(browser, null).click(0);		
+			MyAppLoginPageObjects.Button_Login.getValidator(appDriver, null).click(0);		
 		}
 
 		@Override
 		protected void validateInfo(String activeUserProfileName) {
-			MyAppLoginPageObjects.Textbox_Username.getValidator(browser, null)
+			MyAppLoginPageObjects.Textbox_Username.getValidator(appDriver, null)
 				.validatePresent(15);
 		}
 
 		@Override
 		public boolean checkLoginPageVisible(String activeUserProfileName) {
-			return MyAppLoginPageObjects.Textbox_Username.getValidator(browser, null).isVisible(15);
+			return MyAppLoginPageObjects.Textbox_Username.getValidator(appDriver, null).isVisible(15);
 		}
 	}
 
@@ -54,19 +59,19 @@ Now implement LoginPageValidator and LoginSuccessPageValidator for your applicat
 			
 		@Override
 		protected void tryLogout(String activeUserProfileName) {
-			MyAppLoginSuccessPageObjects.Button_Logout.getValidator(browser, null).click(10);
+			MyAppLoginSuccessPageObjects.Button_Logout.getValidator(appDriver, null).click(10);
 		}
 
 		@Override
 		protected void validateInfo(String activeUserProfileName) {
 			MyAppLoginSuccessPageObjects.Label_WelcomeMsg
-				.getValidator(browser, null).validatePresent(15);		
+				.getValidator(appDriver, null).validatePresent(15);		
 		}
 
 		@Override
 		protected boolean checkLoginSuccessPageVisible(String activeUserProfileName) {		
 			return MyAppLoginSuccessPageObjects.Label_WelcomeMsg
-					.getValidator(browser, null).isVisible(15);
+					.getValidator(appDriver, null).isVisible(15);
 		}
 	}
 
