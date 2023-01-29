@@ -5,7 +5,7 @@
 * to perform database testing, API testing, remote machine testing, local machine testing
 * This framework provides the implementation of standard UI / HTML components i.e. TextBox, RadioButton, ComboBox, TextArea etc. It uses different type of locators (i.e. xpath, id, name, tag, accessibilityId, cssSelector, linkText etc.) to recognize the UI control on the web based applications. If any application that has custom UI components and can not be tested using standard UI components then you can create your own custom components using the framework classes.
 
-This framework also provides the **codeless model / architecture* in which we do not have to write code, just use **STAS (Smart Testing Automation Studio)** tool that provides meaningful Cucumber Gherkin language based step definitions to create your own test scenario. For more details on STAS and STAS provided step definitions please read the following documents:
+This framework also provides the **codeless model / architecture** in which we do not have to write code, just use **STAS (Smart Testing Automation Studio)** tool that provides meaningful Cucumber Gherkin language based step definitions to create your own test scenario. For more details on STAS and STAS provided step definitions please read the following documents:
 
 1. Refer the link below to understand STAS tool functionality and how to use it:
 
